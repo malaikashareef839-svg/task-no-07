@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professional Layout – calc + Grid</title>
+
+  <style>
+    :root {
+      --header-height: 72px;
+      --sidebar-width: 260px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      height: var(--header-height);
+      background: #020617;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    /* ================= MAIN LAYOUT ================= */
+    .layout {
+      height: calc(100vh - var(--header-height)); /* calc() real use */
+      display: grid;
+      grid-template-columns: var(--sidebar-width) 1fr;
+    }
+
+    /* ================= SIDEBAR ================= */
+    .sidebar {
+      background: #020617;
+      color: #e5e7eb;
+      padding: 24px;
+    }
+
+    .sidebar h2 {
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar li {
+      padding: 10px 0;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    /* ================= CONTENT ================= */
+    .content {
+      background: #ffffff;
+      padding: 32px;
+      overflow-y: auto;
+    }
+
+    .content h1 {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    .content p {
+      line-height: 1.7;
+      color: #334155;
+      max-width: 700px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 768px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    Professional Dashboard Layout
+  </header>
+
+  <main class="layout">
+
+    <aside class="sidebar">
+      <h2>Navigation</h2>
+      <ul>
+        <li>Dashboard</li>
+        <li>Users</li>
+        <li>Settings</li>
+        <li>Logout</li>
+      </ul>
+    </aside>
+
+    <section class="content">
+      <h1>Clean & Production-Ready Layout</h1>
+      <p>
+        This layout uses <strong>CSS Grid</strong> for structure and <strong>calc()</strong>
+        only where it actually makes sense: subtracting the fixed header height
+        from the viewport using <code>calc(100vh - header-height)</code>.
+      </p>
+      <p style="margin-top:16px;">
+        Grid handles columns cleanly, Flexbox is not misused, and calc() is not
+        forced where modern CSS already provides better solutions.
+      </p>
+    </section>
+
+  </main>
+
+</body>
+</html>
